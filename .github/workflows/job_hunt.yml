@@ -1,0 +1,41 @@
+name: Het Job Hunt
+
+on:
+  schedule:
+    # All times in UTC. June = EDT (UTC-4)
+    - cron: '0 14 * * 1-5'    # 10:00 AM EDT
+    - cron: '0 18 * * 1-5'    # 2:00 PM EDT
+    - cron: '30 20 * * 1-5'   # 4:30 PM EDT
+    - cron: '0 0 * * 2-6'     # 8:00 PM EDT (next UTC day)
+    - cron: '0 2 * * 2-6'     # 10:00 PM EDT (next UTC day)
+  workflow_dispatch:           # allows manual trigger from GitHub UI
+
+jobs:
+  scrape-and-email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Scrape jobs
+        run: python run_scrape.py
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PYTHONIOENCODING: utf-8
+
+      - name: Send email digest
+        run: python send_now.py
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PYTHONIOENCODING: utf-8

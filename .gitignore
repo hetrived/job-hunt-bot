@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+db/jobs.db
+*.db
+.env
+*.log
+task_schedule.xml
