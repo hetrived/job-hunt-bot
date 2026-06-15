@@ -158,6 +158,91 @@ COMPANIES = [
     ("Postman",        "https://boards-api.greenhouse.io/v1/boards/postman/jobs?content=true",       "greenhouse"),
     ("Checkr",         "https://boards-api.greenhouse.io/v1/boards/checkr/jobs?content=true",        "greenhouse"),
     ("Grafana Labs",   "https://boards-api.greenhouse.io/v1/boards/grafana/jobs?content=true",       "greenhouse"),
+
+    # ── More AI / LLM Startups ─────────────────────────────────
+    ("Perplexity AI",  "https://boards-api.greenhouse.io/v1/boards/perplexity/jobs?content=true",    "greenhouse"),
+    ("Together AI",    "https://boards-api.greenhouse.io/v1/boards/togetherai/jobs?content=true",    "greenhouse"),
+    ("Groq",           "https://boards-api.greenhouse.io/v1/boards/groq/jobs?content=true",          "greenhouse"),
+    ("Modal Labs",     "https://boards-api.greenhouse.io/v1/boards/modal/jobs?content=true",         "greenhouse"),
+    ("Replicate",      "https://boards-api.greenhouse.io/v1/boards/replicate/jobs?content=true",     "greenhouse"),
+    ("Baseten",        "https://boards-api.greenhouse.io/v1/boards/baseten/jobs?content=true",       "greenhouse"),
+    ("Deepgram",       "https://boards-api.greenhouse.io/v1/boards/deepgram/jobs?content=true",      "greenhouse"),
+    ("AssemblyAI",     "https://boards-api.greenhouse.io/v1/boards/assemblyai/jobs?content=true",    "greenhouse"),
+    ("ElevenLabs",     "https://boards-api.greenhouse.io/v1/boards/elevenlabs/jobs?content=true",    "greenhouse"),
+    ("Synthesia",      "https://boards-api.greenhouse.io/v1/boards/synthesia/jobs?content=true",     "greenhouse"),
+    ("Runway",         "https://boards-api.greenhouse.io/v1/boards/runway/jobs?content=true",        "greenhouse"),
+    ("Covariant",      "https://boards-api.greenhouse.io/v1/boards/covariant/jobs?content=true",     "greenhouse"),
+    ("Figure AI",      "https://boards-api.greenhouse.io/v1/boards/figure/jobs?content=true",        "greenhouse"),
+    ("Vellum AI",      "https://api.lever.co/v0/postings/vellum?mode=json",                          "lever"),
+    ("LangChain",      "https://api.lever.co/v0/postings/langchain?mode=json",                       "lever"),
+    ("Physical Intelligence", "https://api.lever.co/v0/postings/physical-intelligence?mode=json",    "lever"),
+
+    # ── More Data / Analytics Startups ─────────────────────────
+    ("Preset",         "https://boards-api.greenhouse.io/v1/boards/preset/jobs?content=true",        "greenhouse"),
+    ("StarTree",       "https://boards-api.greenhouse.io/v1/boards/startree/jobs?content=true",      "greenhouse"),
+    ("Imply",          "https://boards-api.greenhouse.io/v1/boards/imply/jobs?content=true",         "greenhouse"),
+    ("MotherDuck",     "https://boards-api.greenhouse.io/v1/boards/motherduck/jobs?content=true",    "greenhouse"),
+    ("Atlan",          "https://boards-api.greenhouse.io/v1/boards/atlan/jobs?content=true",         "greenhouse"),
+    ("Alation",        "https://boards-api.greenhouse.io/v1/boards/alation/jobs?content=true",       "greenhouse"),
+    ("Rill Data",      "https://boards-api.greenhouse.io/v1/boards/rill/jobs?content=true",          "greenhouse"),
+    ("Lightdash",      "https://api.lever.co/v0/postings/lightdash?mode=json",                       "lever"),
+    ("Sifflet",        "https://api.lever.co/v0/postings/sifflet?mode=json",                         "lever"),
+    ("Secoda",         "https://api.lever.co/v0/postings/secoda?mode=json",                          "lever"),
+
+    # ── Enterprise AI & Automation ──────────────────────────────
+    ("Moveworks",      "https://boards-api.greenhouse.io/v1/boards/moveworks/jobs?content=true",     "greenhouse"),
+    ("Observe AI",     "https://boards-api.greenhouse.io/v1/boards/observe-ai/jobs?content=true",    "greenhouse"),
+    ("Cresta",         "https://boards-api.greenhouse.io/v1/boards/cresta/jobs?content=true",        "greenhouse"),
+    ("Forethought",    "https://boards-api.greenhouse.io/v1/boards/forethought/jobs?content=true",   "greenhouse"),
+    ("Aisera",         "https://boards-api.greenhouse.io/v1/boards/aisera/jobs?content=true",        "greenhouse"),
+    ("Freshworks",     "https://boards-api.greenhouse.io/v1/boards/freshworks/jobs?content=true",    "greenhouse"),
+
+    # ── Cybersecurity Startups ──────────────────────────────────
+    ("Lacework",       "https://boards-api.greenhouse.io/v1/boards/lacework/jobs?content=true",      "greenhouse"),
+    ("Orca Security",  "https://boards-api.greenhouse.io/v1/boards/orca/jobs?content=true",          "greenhouse"),
+    ("Snyk",           "https://boards-api.greenhouse.io/v1/boards/snyk/jobs?content=true",          "greenhouse"),
+    ("Axonius",        "https://boards-api.greenhouse.io/v1/boards/axonius/jobs?content=true",       "greenhouse"),
+    ("Lacework",       "https://boards-api.greenhouse.io/v1/boards/lacework/jobs?content=true",      "greenhouse"),
+    ("Cybereason",     "https://boards-api.greenhouse.io/v1/boards/cybereason/jobs?content=true",    "greenhouse"),
+
+    # ── HealthTech ──────────────────────────────────────────────
+    ("Tempus",         "https://boards-api.greenhouse.io/v1/boards/tempus/jobs?content=true",        "greenhouse"),
+    ("Flatiron Health","https://boards-api.greenhouse.io/v1/boards/flatiron/jobs?content=true",      "greenhouse"),
+    ("Komodo Health",  "https://boards-api.greenhouse.io/v1/boards/komodo-health/jobs?content=true", "greenhouse"),
+    ("Oscar Health",   "https://boards-api.greenhouse.io/v1/boards/oscar/jobs?content=true",         "greenhouse"),
+    ("Spring Health",  "https://boards-api.greenhouse.io/v1/boards/spring-health/jobs?content=true", "greenhouse"),
+    ("Headspace",      "https://boards-api.greenhouse.io/v1/boards/headspace/jobs?content=true",     "greenhouse"),
+
+    # ── Fintech / Insurtech ─────────────────────────────────────
+    ("Marqeta",        "https://boards-api.greenhouse.io/v1/boards/marqeta/jobs?content=true",       "greenhouse"),
+    ("Socure",         "https://boards-api.greenhouse.io/v1/boards/socure/jobs?content=true",        "greenhouse"),
+    ("Sift",           "https://boards-api.greenhouse.io/v1/boards/sift/jobs?content=true",          "greenhouse"),
+    ("Blend",          "https://boards-api.greenhouse.io/v1/boards/blend/jobs?content=true",         "greenhouse"),
+    ("Carta",          "https://boards-api.greenhouse.io/v1/boards/carta/jobs?content=true",         "greenhouse"),
+    ("Addepar",        "https://boards-api.greenhouse.io/v1/boards/addepar/jobs?content=true",       "greenhouse"),
+    ("Upstart",        "https://boards-api.greenhouse.io/v1/boards/upstart/jobs?content=true",       "greenhouse"),
+    ("Sardine",        "https://api.lever.co/v0/postings/sardine?mode=json",                         "lever"),
+
+    # ── Developer Tools / Cloud Infra ───────────────────────────
+    ("PlanetScale",    "https://boards-api.greenhouse.io/v1/boards/planetscale/jobs?content=true",   "greenhouse"),
+    ("Render",         "https://boards-api.greenhouse.io/v1/boards/render/jobs?content=true",        "greenhouse"),
+    ("Harness",        "https://boards-api.greenhouse.io/v1/boards/harness/jobs?content=true",       "greenhouse"),
+    ("BuildKite",      "https://boards-api.greenhouse.io/v1/boards/buildkite/jobs?content=true",     "greenhouse"),
+    ("CircleCI",       "https://boards-api.greenhouse.io/v1/boards/circleci/jobs?content=true",      "greenhouse"),
+    ("Railway",        "https://api.lever.co/v0/postings/railway?mode=json",                         "lever"),
+    ("Dagger",         "https://api.lever.co/v0/postings/dagger?mode=json",                          "lever"),
+
+    # ── Marketing / E-commerce ──────────────────────────────────
+    ("Faire",          "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",         "greenhouse"),
+    ("Attentive",      "https://boards-api.greenhouse.io/v1/boards/attentive/jobs?content=true",     "greenhouse"),
+    ("Klaviyo",        "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs?content=true",       "greenhouse"),
+    ("Yotpo",          "https://boards-api.greenhouse.io/v1/boards/yotpo/jobs?content=true",         "greenhouse"),
+
+    # ── HR Tech / EdTech ────────────────────────────────────────
+    ("Betterworks",    "https://boards-api.greenhouse.io/v1/boards/betterworks/jobs?content=true",   "greenhouse"),
+    ("Coursera",       "https://boards-api.greenhouse.io/v1/boards/coursera/jobs?content=true",      "greenhouse"),
+    ("Duolingo",       "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs?content=true",      "greenhouse"),
+    ("Leapsome",       "https://api.lever.co/v0/postings/leapsome?mode=json",                        "lever"),
 ]
 
 
@@ -198,6 +283,15 @@ def _scrape_greenhouse(company_name: str, url: str) -> list[dict]:
             if not _is_usa(location):
                 continue
             desc = _strip_html(job.get("content", ""))
+            # Greenhouse uses updated_at as the posting date
+            from datetime import datetime, timezone
+            raw_date = job.get("updated_at") or job.get("first_published") or ""
+            posted_at = None
+            if raw_date:
+                try:
+                    posted_at = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+                except Exception:
+                    pass
             jobs.append({
                 "title":       title,
                 "company":     company_name,
@@ -205,6 +299,7 @@ def _scrape_greenhouse(company_name: str, url: str) -> list[dict]:
                 "url":         job.get("absolute_url", ""),
                 "source":      "company_careers",
                 "description": (title + " " + desc)[:5000],
+                "posted_at":   posted_at,
             })
     except Exception as e:
         print(f"[Careers] Greenhouse {company_name}: {e}")
@@ -225,6 +320,14 @@ def _scrape_lever(company_name: str, url: str) -> list[dict]:
             if not _is_usa(location):
                 continue
             desc = job.get("descriptionPlain", "") or _strip_html(job.get("description", ""))
+            from datetime import datetime, timezone
+            raw_ts = job.get("createdAt")  # Lever uses Unix ms timestamp
+            posted_at = None
+            if raw_ts:
+                try:
+                    posted_at = datetime.fromtimestamp(int(raw_ts) / 1000, tz=timezone.utc)
+                except Exception:
+                    pass
             jobs.append({
                 "title":       title,
                 "company":     company_name,
@@ -232,6 +335,7 @@ def _scrape_lever(company_name: str, url: str) -> list[dict]:
                 "url":         job.get("hostedUrl", ""),
                 "source":      "company_careers",
                 "description": (title + " " + desc)[:5000],
+                "posted_at":   posted_at,
             })
     except Exception as e:
         print(f"[Careers] Lever {company_name}: {e}")

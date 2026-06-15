@@ -2,7 +2,8 @@
 Scores job descriptions against Het's two resumes using sentence-transformers.
 Tags each job with which resume scored higher and the match %.
 """
-from config.settings import MIN_MATCH_SCORE, H1B_KEYWORDS, STAFFING_BLACKLIST, EXCLUDE_TITLE_KEYWORDS, NON_STARTUP_BLACKLIST
+from config.settings import MIN_MATCH_SCORE, H1B_KEYWORDS, STAFFING_BLACKLIST, EXCLUDE_TITLE_KEYWORDS, NON_STARTUP_BLACKLIST, OVERQUALIFIED_KEYWORDS, MAX_JOB_AGE_DAYS
+from datetime import datetime, timezone
 
 RESUME_AI_ML = """
 Het B. Trivedi — Data Scientist (AI & Machine Learning) at Citi.
@@ -108,6 +109,24 @@ def is_too_senior(title: str) -> bool:
     return any(kw in t for kw in EXCLUDE_TITLE_KEYWORDS)
 
 
+def is_overqualified(description: str) -> bool:
+    d = description.lower()
+    return any(kw in d for kw in OVERQUALIFIED_KEYWORDS)
+
+
+def is_too_old(posted_at) -> bool:
+    """Return True if job was posted more than MAX_JOB_AGE_DAYS ago."""
+    if not posted_at:
+        return False  # no date = keep it
+    try:
+        if isinstance(posted_at, str):
+            posted_at = datetime.fromisoformat(posted_at.replace("Z", "+00:00"))
+        age_days = (datetime.now(timezone.utc) - posted_at).days
+        return age_days > MAX_JOB_AGE_DAYS
+    except Exception:
+        return False
+
+
 def filter_and_score(jobs: list[dict]) -> list[dict]:
     results = []
     for job in jobs:
@@ -122,6 +141,12 @@ def filter_and_score(jobs: list[dict]) -> list[dict]:
             continue
 
         if is_too_senior(title):
+            continue
+
+        if is_overqualified(desc):
+            continue
+
+        if is_too_old(job.get("posted_at")):
             continue
 
         score, resume_label, s_aiml, s_da = score_both_resumes(title, desc)

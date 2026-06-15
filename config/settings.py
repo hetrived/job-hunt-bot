@@ -85,6 +85,22 @@ EXCLUDE_TITLE_KEYWORDS = [
     "sr. ", "sr ", "senior "
 ]
 
+# Description keywords that indicate overqualified role — PhD or 5+ yrs required
+OVERQUALIFIED_KEYWORDS = [
+    "phd required", "ph.d. required", "doctorate required",
+    "phd preferred", "ph.d. preferred",
+    "must have phd", "must have a phd",
+    "7+ years", "7 or more years", "8+ years", "9+ years", "10+ years",
+    "10 years of experience", "7 years of experience", "8 years of experience",
+    "minimum 7 years", "minimum 8 years", "minimum 10 years",
+    "5+ years of experience in machine learning",
+    "5+ years of experience in data science",
+    "6+ years",
+]
+
+# Only show jobs posted within this many days (freshness filter)
+MAX_JOB_AGE_DAYS = 30
+
 # ── Paths ──────────────────────────────────────────────────────
 DB_PATH = "db/jobs.db"
 RESUME_PATH = r"C:\Users\hetri\OneDrive\Desktop\JOB APPLICATIONS\Resume_Trivedi_H.pdf"
