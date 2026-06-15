@@ -9,8 +9,6 @@ on:
     - cron: '5 0 * * 2-6'     # 8:05 PM EDT (next UTC day)
     - cron: '5 2 * * 2-6'     # 10:05 PM EDT (next UTC day)
   workflow_dispatch:           # allows manual trigger from GitHub UI
-  push:
-    branches: [main]
 
 jobs:
   scrape-and-email:
