@@ -15,13 +15,9 @@ HEADERS = {
 }
 
 ROLE_KEYWORDS = [
-    # any level
     "data scientist", "machine learning", "ml engineer", "ai engineer",
     "analytics engineer", "data engineer", "applied scientist",
     "nlp", "llm", "mlops", "research scientist", "research engineer",
-    # intern / new grad
-    "intern", "new grad", "university grad", "new graduate", "co-op", "coop",
-    # entry / mid
     "junior", "associate", "entry level", "entry-level",
 ]
 
@@ -243,6 +239,82 @@ COMPANIES = [
     ("Coursera",       "https://boards-api.greenhouse.io/v1/boards/coursera/jobs?content=true",      "greenhouse"),
     ("Duolingo",       "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs?content=true",      "greenhouse"),
     ("Leapsome",       "https://api.lever.co/v0/postings/leapsome?mode=json",                        "lever"),
+
+    # ── Ashby HQ companies (slug = org name on ashby) ──────────
+    ("Linear",         "linear",                                                                      "ashby"),
+    ("Vercel",         "vercel",                                                                      "ashby"),
+    ("Luma AI",        "lumaai",                                                                      "ashby"),
+    ("Cursor",         "anysphere",                                                                   "ashby"),
+    ("Glean",          "glean",                                                                       "ashby"),
+    ("Vanta",          "vanta",                                                                       "ashby"),
+    ("Retool",         "retool",                                                                      "ashby"),
+    ("Hex",            "hex",                                                                         "ashby"),
+    ("Notion",         "notion",                                                                      "ashby"),
+    ("Replit",         "replit",                                                                      "ashby"),
+    ("Supabase",       "supabase",                                                                    "ashby"),
+    ("Temporal",       "temporal",                                                                    "ashby"),
+    ("Descript",       "descript",                                                                    "ashby"),
+    ("Harvey",         "harvey",                                                                      "ashby"),
+    ("Cohere",         "cohere",                                                                      "ashby"),
+    ("Cognition AI",   "cognition",                                                                   "ashby"),
+    ("Sierra AI",      "sierra",                                                                      "ashby"),
+    ("Writer",         "writer",                                                                      "ashby"),
+    ("Baseten",        "baseten",                                                                     "ashby"),
+    ("Modal",          "modal",                                                                       "ashby"),
+    ("Groq",           "groq",                                                                        "ashby"),
+    ("Vapi",           "vapi",                                                                        "ashby"),
+    ("Deepgram",       "deepgram",                                                                    "ashby"),
+    ("AssemblyAI",     "assemblyai",                                                                  "ashby"),
+    ("Sardine",        "sardine",                                                                     "ashby"),
+    ("Watershed",      "watershed",                                                                   "ashby"),
+    ("Hightouch",      "hightouch",                                                                   "ashby"),
+    ("Preset",         "preset",                                                                      "ashby"),
+    ("Secoda",         "secoda",                                                                      "ashby"),
+    ("Atlan",          "atlan",                                                                       "ashby"),
+    ("Komodo Health",  "komodohealth",                                                                "ashby"),
+    ("Spring Health",  "springhealth",                                                                "ashby"),
+    ("Headspace",      "headspace",                                                                   "ashby"),
+    ("Marqeta",        "marqeta",                                                                     "ashby"),
+    ("Socure",         "socure",                                                                      "ashby"),
+    ("Upstart",        "upstart",                                                                     "ashby"),
+    ("Render",         "render",                                                                      "ashby"),
+    ("Harness",        "harness",                                                                     "ashby"),
+    ("Attentive",      "attentive",                                                                   "ashby"),
+    ("Klaviyo",        "klaviyo",                                                                     "ashby"),
+    ("Faire",          "faire",                                                                       "ashby"),
+
+    # ── Workday companies ───────────────────────────────────────
+    ("Rippling",       "https://rippling.wd1.myworkdayjobs.com/wday/cxs/rippling/Rippling/jobs",     "workday"),
+    ("Gong",           "https://gong.wd1.myworkdayjobs.com/wday/cxs/gong/Gong_External/jobs",        "workday"),
+    ("Samsara",        "https://samsara.wd5.myworkdayjobs.com/wday/cxs/samsara/Samsara/jobs",        "workday"),
+    ("Toast",          "https://toast.wd5.myworkdayjobs.com/wday/cxs/toast/ToastCareers/jobs",       "workday"),
+    ("Brex",           "https://brex.wd1.myworkdayjobs.com/wday/cxs/brex/Brex/jobs",                "workday"),
+    ("Plaid",          "https://plaid.wd1.myworkdayjobs.com/wday/cxs/plaid/Plaid/jobs",              "workday"),
+    ("Figma",          "https://figma.wd5.myworkdayjobs.com/wday/cxs/figma/Figma/jobs",              "workday"),
+    ("Asana",          "https://asana.wd5.myworkdayjobs.com/wday/cxs/asana/AsanaJobs/jobs",          "workday"),
+    ("Amplitude",      "https://amplitude.wd1.myworkdayjobs.com/wday/cxs/amplitude/Amplitude/jobs",  "workday"),
+    ("Mixpanel",       "https://mixpanel.wd1.myworkdayjobs.com/wday/cxs/mixpanel/Mixpanel/jobs",     "workday"),
+    ("Benchling",      "https://benchling.wd1.myworkdayjobs.com/wday/cxs/benchling/Benchling/jobs",  "workday"),
+    ("Intercom",       "https://intercom.wd1.myworkdayjobs.com/wday/cxs/intercom/Intercom/jobs",     "workday"),
+    ("Gusto",          "https://gusto.wd1.myworkdayjobs.com/wday/cxs/gusto/Gusto/jobs",              "workday"),
+    ("Lattice",        "https://lattice.wd1.myworkdayjobs.com/wday/cxs/lattice/Lattice/jobs",        "workday"),
+    ("Navan",          "https://navan.wd1.myworkdayjobs.com/wday/cxs/navan/Navan/jobs",              "workday"),
+    ("Persona",        "https://persona.wd1.myworkdayjobs.com/wday/cxs/persona/Persona/jobs",        "workday"),
+    ("Checkr",         "https://checkr.wd1.myworkdayjobs.com/wday/cxs/checkr/Checkr/jobs",           "workday"),
+    ("Postman",        "https://postman.wd1.myworkdayjobs.com/wday/cxs/postman/Postman/jobs",        "workday"),
+    ("Whatnot",        "https://whatnot.wd1.myworkdayjobs.com/wday/cxs/whatnot/Whatnot/jobs",        "workday"),
+    ("Wiz",            "https://wiz.wd1.myworkdayjobs.com/wday/cxs/wiz/Wiz/jobs",                   "workday"),
+    ("CrowdStrike",    "https://crowdstrike.wd5.myworkdayjobs.com/wday/cxs/crowdstrike/crowdstrikecareers/jobs", "workday"),
+    ("SentinelOne",    "https://sentinelone.wd1.myworkdayjobs.com/wday/cxs/sentinelone/SentinelOne/jobs", "workday"),
+    ("UiPath",         "https://uipath.wd3.myworkdayjobs.com/wday/cxs/uipath/UiPath/jobs",           "workday"),
+    ("Tempus",         "https://tempus.wd1.myworkdayjobs.com/wday/cxs/tempus/Tempus/jobs",           "workday"),
+    ("Flatiron Health","https://flatiron.wd1.myworkdayjobs.com/wday/cxs/flatiron/Flatiron/jobs",     "workday"),
+    ("Carta",          "https://carta.wd1.myworkdayjobs.com/wday/cxs/carta/Carta/jobs",              "workday"),
+    ("Addepar",        "https://addepar.wd1.myworkdayjobs.com/wday/cxs/addepar/Addepar/jobs",        "workday"),
+    ("Coursera",       "https://coursera.wd5.myworkdayjobs.com/wday/cxs/coursera/Coursera/jobs",     "workday"),
+    ("Duolingo",       "https://duolingo.wd1.myworkdayjobs.com/wday/cxs/duolingo/Duolingo/jobs",     "workday"),
+    ("Freshworks",     "https://freshworks.wd1.myworkdayjobs.com/wday/cxs/freshworks/Freshworks/jobs","workday"),
+    ("Snyk",           "https://snyk.wd1.myworkdayjobs.com/wday/cxs/snyk/Snyk/jobs",                "workday"),
 ]
 
 
@@ -342,16 +414,105 @@ def _scrape_lever(company_name: str, url: str) -> list[dict]:
     return jobs
 
 
+def _scrape_ashby(company_name: str, url: str) -> list[dict]:
+    """Ashby HQ public API — used by many modern startups."""
+    jobs = []
+    try:
+        # url is the ashby org slug e.g. "linear" → POST to their GraphQL-like endpoint
+        r = requests.post(
+            "https://api.ashbyhq.com/posting-api/job-board",
+            json={"organizationHostedJobsPageName": url},
+            headers={**HEADERS, "Content-Type": "application/json"},
+            timeout=12,
+        )
+        if r.status_code != 200:
+            return jobs
+        for job in r.json().get("jobs", []):
+            title = job.get("title", "")
+            if not _matches_role(title):
+                continue
+            location = job.get("location", "")
+            if not _is_usa(location):
+                continue
+            desc = _strip_html(job.get("descriptionHtml", "")) or job.get("descriptionPlain", "")
+            from datetime import datetime, timezone
+            raw_date = job.get("publishedDate") or job.get("updatedAt") or ""
+            posted_at = None
+            if raw_date:
+                try:
+                    posted_at = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+                except Exception:
+                    pass
+            jobs.append({
+                "title":       title,
+                "company":     company_name,
+                "location":    location or "USA",
+                "url":         job.get("jobUrl", ""),
+                "source":      "company_careers",
+                "description": (title + " " + desc)[:5000],
+                "posted_at":   posted_at,
+            })
+    except Exception as e:
+        print(f"[Careers] Ashby {company_name}: {e}")
+    return jobs
+
+
+def _scrape_workday(company_name: str, url: str) -> list[dict]:
+    """Workday jobs API — url is the full search endpoint with limit param."""
+    jobs = []
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        if r.status_code != 200:
+            return jobs
+        data = r.json()
+        postings = data.get("jobPostings", [])
+        for job in postings:
+            title = job.get("title", "")
+            if not _matches_role(title):
+                continue
+            location = job.get("locationsText", "") or job.get("primaryLocation", "")
+            if not _is_usa(location):
+                continue
+            # Workday has a separate detail page; use the external URL directly
+            ext_path = job.get("externalPath", "")
+            base = url.split("/wday/")[0] if "/wday/" in url else url.split("/api/")[0]
+            job_url = base + ext_path if ext_path.startswith("/") else ext_path
+            from datetime import datetime, timezone
+            raw_date = job.get("postedOn", "")
+            posted_at = None
+            if raw_date:
+                try:
+                    posted_at = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+                except Exception:
+                    pass
+            desc = job.get("jobDescription", {}).get("jobDescription", "") if isinstance(job.get("jobDescription"), dict) else ""
+            jobs.append({
+                "title":       title,
+                "company":     company_name,
+                "location":    location or "USA",
+                "url":         job_url,
+                "source":      "company_careers",
+                "description": (title + " " + _strip_html(desc))[:5000],
+                "posted_at":   posted_at,
+            })
+    except Exception as e:
+        print(f"[Careers] Workday {company_name}: {e}")
+    return jobs
+
+
 def run() -> list[dict]:
     all_jobs = []
     seen = set()
     print(f"[Careers] Checking {len(COMPANIES)} company career pages directly...")
     for company_name, url, parser in COMPANIES:
-        print(f"[Careers] {company_name}")
         if parser == "greenhouse":
             jobs = _scrape_greenhouse(company_name, url)
         elif parser == "lever":
             jobs = _scrape_lever(company_name, url)
+        elif parser == "ashby":
+            jobs = _scrape_ashby(company_name, url)
+        elif parser == "workday":
+            jobs = _scrape_workday(company_name, url)
         else:
             jobs = []
         for j in jobs:
