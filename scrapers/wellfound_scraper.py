@@ -1,81 +1,89 @@
 """
-Wellfound (AngelList) — uses their public GraphQL API.
-No auth required for basic job listings.
+The Muse public API — free, no auth, covers US startup & tech jobs at entry/mid level.
 """
 import requests
 import time
 
 HEADERS = {
-    "Content-Type": "application/json",
-    "User-Agent":   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "Accept":     "application/json",
 }
 
-ROLE_SLUGS = [
-    "data-scientist",
-    "machine-learning-engineer",
-    "ai-engineer",
-    "data-engineer",
-    "analytics-engineer",
-    "nlp-engineer",
-    "applied-scientist",
+CATEGORIES = [
+    "Data Science",
+    "Data Analytics",
+    "Machine Learning",
+    "Software Engineer",
+]
+
+LEVELS = ["Entry Level", "Mid Level"]
+
+ROLE_KEYWORDS = [
+    "data scientist", "machine learning", "ml engineer", "ai engineer",
+    "analytics engineer", "data engineer", "applied scientist",
+    "nlp", "llm", "mlops", "research scientist", "research engineer",
+    "junior", "associate",
 ]
 
 
-def scrape_wellfound_role(role_slug: str, page: int = 1) -> list[dict]:
-    """Uses Wellfound's public job listing API."""
+def _matches(title: str) -> bool:
+    t = title.lower()
+    return any(k in t for k in ROLE_KEYWORDS)
+
+
+def _scrape_muse(category: str, level: str, page: int = 0) -> list[dict]:
     jobs = []
-    url = f"https://wellfound.com/role/l/{role_slug}?utm_source=public_jobs"
-    # Try their JSON endpoint
     try:
         r = requests.get(
-            f"https://wellfound.com/api/jobs?role={role_slug}&location=united-states&page={page}",
-            headers=HEADERS, timeout=15
+            "https://www.themuse.com/api/public/jobs",
+            params={
+                "category": category,
+                "level":    level,
+                "location": "United States",
+                "page":     page,
+                "descending": "true",
+            },
+            headers=HEADERS,
+            timeout=15,
         )
-        if r.status_code == 200:
-            data = r.json()
-            for job in data.get("jobs", data.get("data", [])):
-                jobs.append({
-                    "title":       job.get("title", ""),
-                    "company":     job.get("company_name", job.get("startup", {}).get("name", "")),
-                    "location":    job.get("location", "USA"),
-                    "url":         job.get("url", job.get("apply_url", "")),
-                    "source":      "wellfound",
-                    "description": job.get("description", ""),
-                })
+        if r.status_code != 200:
             return jobs
-    except Exception:
-        pass
-
-    # Fallback: scrape the remote-friendly listing via their RSS or sitemap proxy
-    try:
-        rss_url = f"https://wellfound.com/jobs.json?role_type={role_slug}&remote=true"
-        r2 = requests.get(rss_url, headers=HEADERS, timeout=10)
-        if r2.status_code == 200:
-            for job in r2.json().get("jobs", []):
-                jobs.append({
-                    "title":       job.get("title", ""),
-                    "company":     job.get("company", {}).get("name", ""),
-                    "location":    "USA (Remote)",
-                    "url":         job.get("url", ""),
-                    "source":      "wellfound",
-                    "description": job.get("description", ""),
-                })
+        for job in r.json().get("results", []):
+            title = job.get("name", "")
+            if not _matches(title):
+                continue
+            company = job.get("company", {}).get("name", "")
+            locations = job.get("locations", [])
+            location = locations[0].get("name", "USA") if locations else "USA"
+            if "US" not in location and "Remote" not in location and "United States" not in location:
+                continue
+            refs = job.get("refs", {})
+            url = refs.get("landing_page", "")
+            desc = job.get("contents", "")
+            jobs.append({
+                "title":       title,
+                "company":     company,
+                "location":    location,
+                "url":         url,
+                "source":      "themuse",
+                "description": desc[:5000],
+            })
     except Exception as e:
-        print(f"[Wellfound] {role_slug} fallback error: {e}")
+        print(f"[TheMuse] {category}/{level}: {e}")
     return jobs
 
 
 def run() -> list[dict]:
     all_jobs = []
     seen = set()
-    for slug in ROLE_SLUGS:
-        print(f"[Wellfound] Scraping: {slug}")
-        jobs = scrape_wellfound_role(slug)
-        for j in jobs:
-            key = j.get("url") or (j["title"] + j["company"])
-            if key and key not in seen:
-                seen.add(key)
-                all_jobs.append(j)
-        time.sleep(1.5)
-    print(f"[Wellfound] Found {len(all_jobs)} unique jobs.")
+    for cat in CATEGORIES:
+        for level in LEVELS:
+            jobs = _scrape_muse(cat, level, page=0)
+            for j in jobs:
+                key = j.get("url") or (j["title"] + j["company"])
+                if key and key not in seen:
+                    seen.add(key)
+                    all_jobs.append(j)
+            time.sleep(1)
+    print(f"[TheMuse] Found {len(all_jobs)} unique jobs.")
     return all_jobs
