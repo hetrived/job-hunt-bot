@@ -27,6 +27,13 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
+      - name: Restore jobs database (so already-emailed jobs are never re-sent)
+        uses: actions/cache@v4
+        with:
+          path: db/jobs.db
+          key: jobs-db-persistent
+          restore-keys: jobs-db-persistent
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 
@@ -41,3 +48,10 @@ jobs:
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           PYTHONIOENCODING: utf-8
+
+      - name: Save jobs database for next run
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: db/jobs.db
+          key: jobs-db-persistent
