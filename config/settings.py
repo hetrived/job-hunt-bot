@@ -11,7 +11,7 @@ RAPIDAPI_KEY      = os.getenv("RAPIDAPI_KEY", "")      # RapidAPI (LinkedIn jobs
 CRUNCHBASE_KEY    = os.getenv("CRUNCHBASE_API_KEY", "")
 
 # ── Job Filter Criteria ────────────────────────────────────────
-MIN_MATCH_SCORE   = 0.75          # match threshold (cosine similarity normalized to 0-1)
+MIN_MATCH_SCORE   = 0.70          # match threshold (cosine similarity normalized to 0-1)
 TARGET_COUNTRY    = "USA"
 JOB_TYPES         = ["full-time", "full time"]
 H1B_KEYWORDS      = ["h1b", "h-1b", "h1-b", "visa sponsorship", "sponsor visa",
