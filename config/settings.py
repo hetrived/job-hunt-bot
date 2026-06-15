@@ -48,15 +48,6 @@ EMAIL_SCHEDULE = ["10:00", "14:00", "16:30", "20:00", "22:00"]
 
 # ── Target Roles ───────────────────────────────────────────────
 TARGET_ROLES = [
-    # Intern / New Grad
-    "data scientist intern",
-    "machine learning intern",
-    "ai intern",
-    "data engineer intern",
-    "analytics intern",
-    "new grad data scientist",
-    "new graduate machine learning",
-    "university grad data",
     # Entry Level
     "junior data scientist",
     "associate data scientist",
@@ -82,7 +73,8 @@ EXCLUDE_TITLE_KEYWORDS = [
     "staff ", "principal ", "senior staff", "distinguished",
     "director", "vp ", "vice president", "head of",
     "chief ", "cto", "ceo", "manager", "lead ",
-    "sr. ", "sr ", "senior "
+    "sr. ", "sr ", "senior ",
+    "intern", "internship", "co-op", "coop", "co op",
 ]
 
 # Description keywords that indicate overqualified role — PhD or 5+ yrs required
