@@ -82,12 +82,13 @@ OVERQUALIFIED_KEYWORDS = [
     "phd required", "ph.d. required", "doctorate required",
     "phd preferred", "ph.d. preferred",
     "must have phd", "must have a phd",
+    "5+ years", "5 or more years", "6+ years", "6 or more years",
     "7+ years", "7 or more years", "8+ years", "9+ years", "10+ years",
-    "10 years of experience", "7 years of experience", "8 years of experience",
+    "5 years of experience", "6 years of experience",
+    "7 years of experience", "8 years of experience", "10 years of experience",
+    "minimum 5 years", "minimum 6 years",
     "minimum 7 years", "minimum 8 years", "minimum 10 years",
-    "5+ years of experience in machine learning",
-    "5+ years of experience in data science",
-    "6+ years",
+    "at least 5 years", "at least 6 years", "at least 7 years",
 ]
 
 # Only show jobs posted within this many days (freshness filter)
