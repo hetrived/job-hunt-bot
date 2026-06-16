@@ -14,7 +14,8 @@ export default {
         headers: {
           "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
           "Accept": "application/vnd.github.v3+json",
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "User-Agent": "het-job-hunt-worker/1.0"
         },
         body: JSON.stringify({ ref: "main" })
       }
