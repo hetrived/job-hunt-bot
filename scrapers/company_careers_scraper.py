@@ -25,11 +25,8 @@ ROLE_KEYWORDS = [
 # parser_type: "greenhouse" | "lever" | "workday" | "html" | "ashby" | "rippling"
 COMPANIES = [
     # ── AI / LLM Startups ──────────────────────────────────────
-    ("OpenAI",         "https://boards-api.greenhouse.io/v1/boards/openai/jobs?content=true",        "greenhouse"),
-    ("Anthropic",      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",     "greenhouse"),
     ("Cohere",         "https://boards-api.greenhouse.io/v1/boards/cohere/jobs?content=true",        "greenhouse"),
     ("Mistral AI",     "https://api.lever.co/v0/postings/mistral?mode=json",                         "lever"),
-    ("Together AI",    "https://api.lever.co/v0/postings/together?mode=json",                        "lever"),
     ("Anyscale",       "https://api.lever.co/v0/postings/anyscale?mode=json",                        "lever"),
     ("Modal Labs",     "https://api.lever.co/v0/postings/modal?mode=json",                           "lever"),
     ("Replicate",      "https://boards-api.greenhouse.io/v1/boards/replicate/jobs?content=true",     "greenhouse"),
@@ -116,7 +113,6 @@ COMPANIES = [
     ("Benchling",      "https://boards-api.greenhouse.io/v1/boards/benchling/jobs?content=true",     "greenhouse"),
     ("Chime",          "https://boards-api.greenhouse.io/v1/boards/chime/jobs?content=true",         "greenhouse"),
     ("Deel",           "https://boards-api.greenhouse.io/v1/boards/deel/jobs?content=true",          "greenhouse"),
-    ("Figma",          "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",         "greenhouse"),
     ("Flexport",       "https://boards-api.greenhouse.io/v1/boards/flexport/jobs?content=true",      "greenhouse"),
     ("Gusto",          "https://boards-api.greenhouse.io/v1/boards/gusto/jobs?content=true",         "greenhouse"),
     ("Intercom",       "https://boards-api.greenhouse.io/v1/boards/intercom/jobs?content=true",      "greenhouse"),
@@ -150,7 +146,6 @@ COMPANIES = [
 
     # ── More AI / LLM Startups ─────────────────────────────────
     ("Perplexity AI",  "https://boards-api.greenhouse.io/v1/boards/perplexity/jobs?content=true",    "greenhouse"),
-    ("Together AI",    "https://boards-api.greenhouse.io/v1/boards/togetherai/jobs?content=true",    "greenhouse"),
     ("Groq",           "https://boards-api.greenhouse.io/v1/boards/groq/jobs?content=true",          "greenhouse"),
     ("Modal Labs",     "https://boards-api.greenhouse.io/v1/boards/modal/jobs?content=true",         "greenhouse"),
     ("Replicate",      "https://boards-api.greenhouse.io/v1/boards/replicate/jobs?content=true",     "greenhouse"),

@@ -23,12 +23,12 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Restore jobs database (so already-emailed jobs are never re-sent)
+      - name: Restore jobs database
         uses: actions/cache@v4
         with:
           path: db/jobs.db
-          key: jobs-db-persistent
-          restore-keys: jobs-db-persistent
+          key: jobs-db-${{ github.run_id }}
+          restore-keys: jobs-db-
 
       - name: Restore sentence-transformers model cache
         uses: actions/cache@v4
@@ -57,7 +57,7 @@ jobs:
         if: always()
         with:
           path: db/jobs.db
-          key: jobs-db-persistent
+          key: jobs-db-${{ github.run_id }}
 
       - name: Save HuggingFace model cache
         uses: actions/cache/save@v4

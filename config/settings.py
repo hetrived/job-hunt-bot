@@ -39,6 +39,7 @@ NON_STARTUP_BLACKLIST = [
     "coinbase", "robinhood",                  # public
     "stripe",                                 # late stage unicorn
     "toast ", "lyft ", "samsara",            # public
+    "openai", "anthropic", "together ai", "figma",  # user excluded
 ]
 
 MAX_COMPANY_SIZE  = 500           # startup = ≤500 employees
@@ -92,7 +93,7 @@ OVERQUALIFIED_KEYWORDS = [
 ]
 
 # Only show jobs posted within this many days (freshness filter)
-MAX_JOB_AGE_DAYS = 30
+MAX_JOB_AGE_DAYS = 2
 
 # ── Paths ──────────────────────────────────────────────────────
 DB_PATH = "db/jobs.db"
