@@ -32,6 +32,13 @@ jobs:
           key: jobs-db-persistent
           restore-keys: jobs-db-persistent
 
+      - name: Restore sentence-transformers model cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-model-all-MiniLM-L6-v2
+          restore-keys: hf-model-all-MiniLM-L6-v2
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 
@@ -53,3 +60,10 @@ jobs:
         with:
           path: db/jobs.db
           key: jobs-db-persistent
+
+      - name: Save HuggingFace model cache
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ~/.cache/huggingface
+          key: hf-model-all-MiniLM-L6-v2
