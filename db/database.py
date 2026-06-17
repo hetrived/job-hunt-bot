@@ -1,11 +1,17 @@
 import sqlite3
 import os
+import re
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "jobs.db")
 
 
 def get_conn():
     return sqlite3.connect(DB_PATH)
+
+
+def _normalize(text: str) -> str:
+    """Lowercase, strip punctuation/spaces for fuzzy dedup."""
+    return re.sub(r'[^a-z0-9]', '', text.lower())
 
 
 def init_db():
@@ -51,8 +57,31 @@ def init_db():
     print("[DB] Initialized.")
 
 
+def already_seen(title: str, company: str, url: str) -> bool:
+    """Return True if this job was already stored — checks URL AND title+company."""
+    conn = get_conn()
+    c = conn.cursor()
+    # Check by URL
+    c.execute("SELECT id FROM jobs WHERE url = ?", (url,))
+    if c.fetchone():
+        conn.close()
+        return True
+    # Check by normalized title + company (catches same job from different sources)
+    norm_title   = _normalize(title)
+    norm_company = _normalize(company)
+    c.execute("SELECT id FROM jobs WHERE lower(replace(replace(title,' ',''),'-','')) = ? AND lower(replace(company,' ','')) = ?",
+              (norm_title, norm_company))
+    if c.fetchone():
+        conn.close()
+        return True
+    conn.close()
+    return False
+
+
 def insert_job(title, company, location, url, source, description, match_score, h1b,
                resume_version="", score_aiml=0.0, score_da=0.0):
+    if already_seen(title, company, url):
+        return None
     conn = get_conn()
     c = conn.cursor()
     try:
@@ -63,7 +92,7 @@ def insert_job(title, company, location, url, source, description, match_score, 
         """, (title, company, location, url, source, description,
               match_score, score_aiml, score_da, int(h1b), resume_version))
         conn.commit()
-        return c.lastrowid
+        return c.lastrowid if c.lastrowid else None
     except Exception as e:
         print(f"[DB] insert_job error: {e}")
         return None

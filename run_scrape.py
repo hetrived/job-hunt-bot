@@ -17,11 +17,12 @@ from contacts.contact_finder import get_contacts
 import scrapers.company_careers_scraper as company_careers
 
 # 2nd — aggregators / portals
-import scrapers.linkedin_free_scraper  as linkedin
-import scrapers.yc_scraper             as yc
-import scrapers.wellfound_scraper      as wellfound
-import scrapers.builtin_scraper        as builtin_
-import scrapers.dice_scraper           as dice
+import scrapers.linkedin_free_scraper    as linkedin
+import scrapers.dynamic_startups_scraper as dynamic_startups
+import scrapers.yc_scraper               as yc
+import scrapers.wellfound_scraper        as wellfound
+import scrapers.builtin_scraper          as builtin_
+import scrapers.dice_scraper             as dice
 
 
 def main():
@@ -33,6 +34,7 @@ def main():
 
     print("\n=== STEP 2: JOB PORTALS / AGGREGATORS ===")
     raw.extend(linkedin.run())
+    raw.extend(dynamic_startups.run())
     raw.extend(yc.run())
     raw.extend(wellfound.run())
     raw.extend(builtin_.run())
