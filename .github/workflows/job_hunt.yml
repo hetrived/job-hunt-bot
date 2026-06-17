@@ -4,10 +4,8 @@ on:
   schedule:
     # All times in UTC. June = EDT (UTC-4). Offset from :00 to avoid GitHub's peak load.
     - cron: '5 14 * * 1-5'    # 10:05 AM EDT
-    - cron: '5 18 * * 1-5'    # 2:05 PM EDT
-    - cron: '35 20 * * 1-5'   # 4:35 PM EDT
-    - cron: '5 0 * * 2-6'     # 8:05 PM EDT (next UTC day)
-    - cron: '5 2 * * 2-6'     # 10:05 PM EDT (next UTC day)
+    - cron: '5 19 * * 1-5'    # 3:05 PM EDT
+    - cron: '5 1 * * 2-6'     # 9:05 PM EDT (next UTC day)
   workflow_dispatch:           # allows manual trigger from GitHub UI
 
 jobs:
