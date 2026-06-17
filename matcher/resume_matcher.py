@@ -2,7 +2,7 @@
 Scores job descriptions against Het's two resumes using sentence-transformers.
 Tags each job with which resume scored higher and the match %.
 """
-from config.settings import MIN_MATCH_SCORE, H1B_KEYWORDS, STAFFING_BLACKLIST, EXCLUDE_TITLE_KEYWORDS, NON_STARTUP_BLACKLIST, OVERQUALIFIED_KEYWORDS, MAX_JOB_AGE_DAYS
+from config.settings import MIN_MATCH_SCORE, H1B_KEYWORDS, NO_H1B_KEYWORDS, STAFFING_BLACKLIST, EXCLUDE_TITLE_KEYWORDS, NON_STARTUP_BLACKLIST, OVERQUALIFIED_KEYWORDS, MAX_JOB_AGE_DAYS
 from datetime import datetime, timezone
 
 RESUME_AI_ML = """
@@ -114,6 +114,12 @@ def is_overqualified(description: str) -> bool:
     return any(kw in d for kw in OVERQUALIFIED_KEYWORDS)
 
 
+def no_h1b_sponsorship(description: str) -> bool:
+    """Return True if job explicitly excludes H1B / requires USC or green card."""
+    d = description.lower()
+    return any(kw in d for kw in NO_H1B_KEYWORDS)
+
+
 def is_too_old(posted_at) -> bool:
     """Return True if job was posted more than MAX_JOB_AGE_DAYS ago."""
     if not posted_at:
@@ -144,6 +150,9 @@ def filter_and_score(jobs: list[dict]) -> list[dict]:
             continue
 
         if is_overqualified(desc):
+            continue
+
+        if no_h1b_sponsorship(desc):
             continue
 
         if is_too_old(job.get("posted_at")):

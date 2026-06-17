@@ -16,6 +16,31 @@ TARGET_COUNTRY    = "USA"
 JOB_TYPES         = ["full-time", "full time"]
 H1B_KEYWORDS      = ["h1b", "h-1b", "h1-b", "visa sponsorship", "sponsor visa",
                       "work authorization", "will sponsor"]
+
+# Jobs with ANY of these keywords are rejected — they don't support H1B
+NO_H1B_KEYWORDS = [
+    # No sponsorship explicitly stated
+    "no sponsorship", "not able to sponsor", "unable to sponsor",
+    "cannot sponsor", "sponsorship is not available", "sponsorship not available",
+    "does not sponsor", "will not sponsor", "we do not sponsor",
+    "not provide sponsorship", "not offer sponsorship",
+    "no visa sponsorship", "no work visa", "no h1b",
+    "not support visa", "unable to provide visa",
+    # Citizenship / green card required
+    "must be a us citizen", "must be a u.s. citizen",
+    "us citizenship required", "u.s. citizenship required",
+    "united states citizenship required",
+    "requires us citizenship", "requires u.s. citizenship",
+    "citizen only", "citizens only",
+    "green card required", "must have a green card",
+    "permanent resident required", "must be a permanent resident",
+    "gc required", "usc required", "usc/gc",
+    "usc or gc", "us citizen or green card",
+    # Security clearance (almost always requires citizenship)
+    "security clearance required", "active security clearance",
+    "secret clearance", "top secret", "ts/sci",
+    "clearance required",
+]
 STAFFING_BLACKLIST = [
     "staffing", "consulting", "consultancy", "recruitment agency",
     "talent agency", "outsourcing", "staff augmentation",
